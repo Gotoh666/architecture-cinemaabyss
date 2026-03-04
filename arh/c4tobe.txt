@@ -1,0 +1,77 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+Person(user, "Пользователь", "Мобильное или веб приложение, смарт ТВ")
+
+System_Ext(ext_recomendation, "Сервис рекомендаций")
+System_Ext(payment_system, "Платежная система")
+System_Ext(online_cinema, "Онлайн кинотеатр")
+
+System_Boundary(system, "Онлайн-кинотеатр"){
+
+Container(api_gateway, "API Gateway", "Go")
+
+Container(auth, "Authentication service", "Keycloak")
+
+Container(user_sevice, "User Service", "Go / Web Api")
+note right of user_sevice
+Управляет профилем пользователей.
+Избранное, оценки.
+end note
+
+Container(payment_service, "Payment Service", "Go / Web Api")
+
+Container(movies_service, "Movies Service", "Go / Web Api")
+note right of movies_service
+ Метаданные фильмов.
+end note
+
+Container(recomendation_service, "Recomendation Service", "Go / Web Api")
+
+Container(content_service, "Content Service", "Go / Web Api")
+note right of content_service
+ Управляет контентом (видео, изображения)
+end note
+
+Container(external_cinema_gateway, "External Cinema Gateway", "Go / Web Api")
+note right of external_cinema_gateway
+ Управляет иинтеграцией с внешним онлайн кинотеатором.
+ На каждый онлайн кинотеатр свой шлюз.
+end note
+
+Container(rabbit, "Event Bus", "RabbitMQ")
+Container(kafka, "Event Bus", "Kafka")
+
+ContainerDb(contents_s3, "Content S3 DB", "S3")
+ContainerDb(user_sevice_db, "User Service DB", "Postgresql")
+ContainerDb(payment_service_db, "Payment Service DB", "Postgresql")
+ContainerDb(movies_service_db, "Movies Service DB", "Postgresql")
+}
+
+
+Rel(user, api_gateway, "Управлет профилем, получает контент, взаимодействует с контентом", "HTTPS")
+Rel(user, auth, "Авторизуется", "HTTPS")
+
+Rel(api_gateway, recomendation_service, "Получает рекоммендации", "HTTPS")
+Rel(api_gateway, content_service, "Получает контент", "HTTPS")
+Rel(api_gateway, movies_service, "Получает метаданные фильмов", "HTTPS")
+Rel(api_gateway, external_cinema_gateway, "Получает фильмы", "HTTPS")
+
+Rel(recomendation_service, rabbit, "Получает рекоммендации", "HTTPS")
+Rel(ext_recomendation, rabbit, "Публикует рекоммендации", "HTTPS")
+
+Rel(payment_service, payment_system, "Обрабатывает платежи", "HTTPS")
+Rel(payment_service, kafka, "Получает платежи", "HTTPS")
+Rel(user_sevice, kafka, "Публикует события (лайки, просмотры, комментарии)", "HTTPS")
+
+Rel(movies_service, kafka, "Полдучает события (лайки, просмотры, комментарии)", "HTTPS")
+
+Rel(external_cinema_gateway, online_cinema, "Обеспечивает доступ к контенту", "HTTPS")
+
+Rel(content_service, contents_s3, "CRUD по контенту")
+Rel(user_sevice, user_sevice_db, "CRUD по пользователям")
+Rel(payment_service, payment_service_db, "Работа с транзакциями")
+Rel(movies_service, movies_service_db, "CRUD по метаданным фильмов")
+
+
+@enduml
