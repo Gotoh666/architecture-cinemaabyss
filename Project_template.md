@@ -45,16 +45,10 @@
 
 
 ### 2. Kafka
- Вам как архитектуру нужно также проверить гипотезу насколько просто реализовать применение Kafka в данной архитектуре.
-
-Для этого нужно сделать MVP сервис events, который будет при вызове API создавать и сам же читать сообщения в топике Kafka.
-
-    - Разработайте сервис на любом языке программирования с consumer'ами и producer'ами.
-    - Реализуйте простой API, при вызове которого будут создаваться события User/Payment/Movie и обрабатываться внутри сервиса с записью в лог
-    - Добавьте в docker-compose новый сервис, kafka там уже есть
-
-Необходимые тесты для проверки этого API вызываются при запуске npm run test:local из папки tests/postman 
-Приложите скриншот тестов и скриншот состояния топиков Kafka из UI http://localhost:8090 
+#### Скриншот тестов
+![tests](https://github.com/Gotoh666/architecture-cinemaabyss/blob/cinema/arh/tests.jpg)
+#### Скриншот топика кафки
+![kafka](https://github.com/Gotoh666/architecture-cinemaabyss/blob/cinema/arh/kafka.jpg)
 
 # Задание 3
 
@@ -271,7 +265,8 @@ cat .docker/config.json | base64
 
 #### Шаг 3
 Добавьте сюда скриншота вывода при вызове https://cinemaabyss.example.com/api/movies и  скриншот вывода event-service после вызова тестов.
-
+![moviesfromkube](https://github.com/Gotoh666/architecture-cinemaabyss/blob/cinema/arh/moviesfromkube.jpg)
+![events_kuber](https://github.com/Gotoh666/architecture-cinemaabyss/blob/cinema/arh/events_kuber.jpg)
 
 # Задание 4
 Для простоты дальнейшего обновления и развертывания вам как архитектуру необходимо так же реализовать helm-чарты для прокси-сервиса и проверить работу 
@@ -346,6 +341,8 @@ minikube tunnel
 Потом вызовите 
 https://cinemaabyss.example.com/api/movies
 и приложите скриншот развертывания helm и вывода https://cinemaabyss.example.com/api/movies
+![moviesfromkube](https://github.com/Gotoh666/architecture-cinemaabyss/blob/cinema/arh/withHelm.jpg)
+![moviesfromkube](https://github.com/Gotoh666/architecture-cinemaabyss/blob/cinema/arh/helm.jpg)
 
 ## Удаляем все
 
