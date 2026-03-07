@@ -154,3 +154,9 @@ go.work
 
 # Postman tests reports
 tests/postman/reports/
+
+bin
+.vs
+obj
+*.csproj.user
+*.Development.json
